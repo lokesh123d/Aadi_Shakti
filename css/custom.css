@@ -1199,3 +1199,78 @@ img {
         padding-right: 15px !important;
     }
 }
+
+/* ===== FLOATING WHATSAPP BUTTON ===== */
+.whatsapp-float-btn {
+    position: fixed !important;
+    bottom: 30px !important;
+    right: 30px !important;
+    background-color: #25d366 !important;
+    color: #fff !important;
+    width: 56px !important;
+    height: 56px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+    z-index: 99999999 !important;
+    text-decoration: none !important;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    cursor: pointer !important;
+}
+
+.whatsapp-float-btn .whatsapp-icon {
+    width: 32px !important;
+    height: 32px !important;
+}
+
+.whatsapp-float-btn:hover {
+    transform: scale(1.1) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
+    background-color: #128c7e !important;
+}
+
+.whatsapp-float-btn:active {
+    transform: scale(0.95) !important;
+}
+
+/* Pulsing effect to draw subtle attention */
+.whatsapp-float-btn::after {
+    content: '' !important;
+    position: absolute !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    border: 2px solid #25d366 !important;
+    top: 0 !important;
+    left: 0 !important;
+    animation: whatsappPulse 2s infinite ease-out !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+@keyframes whatsappPulse {
+    0% {
+        transform: scale(1) !important;
+        opacity: 0.8 !important;
+    }
+    100% {
+        transform: scale(1.5) !important;
+        opacity: 0 !important;
+    }
+}
+
+/* Make it small but highly usable on mobile */
+@media screen and (max-width: 767px) {
+    .whatsapp-float-btn {
+        bottom: 20px !important;
+        right: 20px !important;
+        width: 48px !important;
+        height: 48px !important;
+    }
+    .whatsapp-float-btn .whatsapp-icon {
+        width: 26px !important;
+        height: 26px !important;
+    }
+}
